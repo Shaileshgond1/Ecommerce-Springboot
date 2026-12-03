@@ -1,16 +1,20 @@
+
 name: Frontend-flow
-on: push
-  branches:
-    - Frontend
-  paths:
-    - 'frontend/cloudcart-frontend/**'
+
+on:
+  push:
+    branches:
+      - Frontend
+    paths:
+      - 'frontend/cloudcart-frontend/**'
 
 jobs:
   build:
     runs-on: ubuntu-latest
-      steps:
-        - name: copy code
-          uses: actions/checkout@v4
+
+    steps:
+      - name: Copy code
+        uses: actions/checkout@v4
         with:
           sparse-checkout: |
             frontend/cloudcart-frontend
@@ -28,4 +32,3 @@ jobs:
       - name: Build frontend
         working-directory: frontend/cloudcart-frontend
         run: npm run build
-    
